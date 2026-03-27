@@ -1,0 +1,195 @@
+@model AiCreditRiskAnalyzer.Models.AuditResultViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Audit Result";
+
+    var p             = Math.Round(Model.Result.ApprovalProbability * 100.0, 1);
+    string decisionText  = Model.Result.Approved ? "APPROVED" : "REJECTED";
+    string decisionClass = Model.Result.Approved ? "badge-approved" : "badge-rejected";
+    string riskClass     = Model.Result.RiskLevel switch
+    {
+        RiskLevel.Low    => "risk-low",
+        RiskLevel.Medium => "risk-medium",
+        _                => "risk-high"
+    };
+
+    var jsData = new
+    {
+        probability = (double)Model.Result.ApprovalProbability,
+        decision    = decisionText,
+        riskLevel   = Model.Result.RiskLevel.ToString(),
+        impacts     = Model.Result.FeatureImpacts.Select(i => new
+        {
+            parameter  = i.Parameter,
+            riskWeight = (double)i.RiskWeight
+        }).ToArray()
+    };
+
+    var warning = ViewBag.Warning as string;
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+        <div class="text-uppercase tracking-wide text-muted small">Audit Result</div>
+        <h3 class="fw-semibold mb-0">AI Credit Risk Report</h3>
+        <div class="text-muted small">
+            Mode: <span class="badge text-bg-secondary">@Model.ModelMode</span>
+            &nbsp;•&nbsp;@Model.Result.Timestamp.LocalDateTime.ToString("yyyy-MM-dd HH:mm")
+            &nbsp;•&nbsp;<i class="bi bi-database-check text-success"></i>
+            <span class="text-success small">Saved to DB</span>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-light" asp-action="Index">
+            <i class="bi bi-arrow-left me-2"></i>New Audit
+        </a>
+        <a class="btn btn-outline-light" asp-action="History">
+            <i class="bi bi-clock-history me-2"></i>History
+        </a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(warning))
+{
+    <div class="alert alert-warning border-0">
+        <div class="d-flex gap-2">
+            <i class="bi bi-exclamation-triangle"></i>
+            <div>
+                <div class="fw-semibold">Notice</div>
+                <div class="small">@warning</div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-12 col-lg-4">
+        <div class="card app-card h-100">
+            <div class="card-body p-4">
+                <div class="card-kicker">Credit Decision</div>
+                <div class="decision-pill @decisionClass">@decisionText</div>
+                <div class="text-muted small mt-2">Binary decision based on ML output.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <div class="card app-card h-100">
+            <div class="card-body p-4">
+                <div class="card-kicker">Approval Probability</div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="gauge-wrap">
+                        <canvas id="probGauge" width="140" height="140"></canvas>
+                        <div class="gauge-center">
+                            <div class="gauge-value">@p%</div>
+                            <div class="gauge-caption">Probability</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-muted small">Probability based on ML model</div>
+                        <div class="small text-white-50">Decision threshold: 55%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <div class="card app-card h-100">
+            <div class="card-body p-4">
+                <div class="card-kicker">Risk Level</div>
+                <div class="risk-badge @riskClass">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <span>@Model.Result.RiskLevel</span>
+                </div>
+                <div class="text-muted small mt-2">Aggregated from risk weights (transparent breakdown below).</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-12 col-xl-6">
+        <div class="card app-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <div class="card-kicker">Probability Gauge</div>
+                        <div class="fw-semibold">Approval probability</div>
+                    </div>
+                    <i class="bi bi-speedometer2 text-white-50"></i>
+                </div>
+                <div class="chart-panel">
+                    <canvas id="probGaugeWide" height="180"></canvas>
+                </div>
+                <div class="text-muted small mt-2">Visual indicator for quick managerial assessment.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-6">
+        <div class="card app-card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <div class="card-kicker">Feature Impact</div>
+                        <div class="fw-semibold">Risk weights by parameter</div>
+                    </div>
+                    <i class="bi bi-bar-chart-line text-white-50"></i>
+                </div>
+                <div class="chart-panel">
+                    <canvas id="impactChart" height="180"></canvas>
+                </div>
+                <div class="text-muted small mt-2">Higher risk weight = stronger negative impact.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card app-card mt-3">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between">
+            <div>
+                <div class="card-kicker">Audit Details</div>
+                <h5 class="fw-semibold mb-0">Transparent breakdown</h5>
+            </div>
+            <span class="badge text-bg-secondary-subtle border border-secondary-subtle text-secondary-emphasis">
+                <i class="bi bi-table"></i>
+            </span>
+        </div>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-dark table-hover align-middle table-audit">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Client Value</th>
+                        <th class="text-end">Risk Weight</th>
+                        <th>Impact Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var row in Model.Result.FeatureImpacts)
+                {
+                    var rw  = row.RiskWeight;
+                    var cls = rw >= 0.75m ? "row-critical" : rw >= 0.50m ? "row-neutral" : "row-positive";
+                    <tr class="@cls">
+                        <td class="fw-semibold">@row.Parameter</td>
+                        <td>@row.ClientValue</td>
+                        <td class="text-end">@string.Format("{0:0.00}", row.RiskWeight)</td>
+                        <td><span class="impact-pill">@row.ImpactLevel</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.auditData = @Html.Raw(JsonSerializer.Serialize(jsData,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web)));
+    </script>
+    <script src="~/js/charts.js" asp-append-version="true"></script>
+}

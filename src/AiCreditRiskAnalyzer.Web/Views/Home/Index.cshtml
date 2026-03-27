@@ -1,0 +1,134 @@
+@using AiCreditRiskAnalyzer.Data
+@inject AppDbContext Db
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var totalAudits   = Db.AuditResults.Count();
+    var approvedCount = Db.AuditResults.Count(r => r.Approved);
+    var rejectedCount = totalAudits - approvedCount;
+    var avgProb       = totalAudits > 0
+        ? Math.Round(Db.AuditResults.Average(r => (double)r.ApprovalProbability) * 100.0, 1)
+        : 0.0;
+}
+
+<div class="row g-4 align-items-stretch mb-4">
+    <!-- Hero card -->
+    <div class="col-12 col-xl-7">
+        <div class="card app-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="icon-pill"><i class="bi bi-robot"></i></span>
+                    <span class="text-uppercase tracking-wide text-muted small">ML-based client audit system</span>
+                </div>
+
+                <h1 class="display-6 fw-semibold mb-3">AI Credit Risk Analyzer</h1>
+                <p class="lead text-muted mb-4">
+                    A modern dashboard for preliminary credit scoring: enter a client profile,
+                    get a binary decision (Approved / Rejected), an approval probability,
+                    and a transparent risk breakdown with interactive charts.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-lg" asp-controller="Audit" asp-action="Index">
+                        <i class="bi bi-shield-check me-2"></i>Run Credit Audit
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" asp-controller="Audit" asp-action="History">
+                        <i class="bi bi-clock-history me-2"></i>View Audit History
+                    </a>
+                </div>
+
+                <hr class="my-4" />
+                <div class="callout mt-4">
+                    <i class="bi bi-lightning-charge"></i>
+                    <div>
+                        <div class="text-muted small">
+                            Clear decision, probability gauge, risk level indicator, and feature impact chart —
+                            designed for a bank manager. All results are stored in the database.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="col-12 col-xl-5">
+        <div class="card app-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <h5 class="fw-semibold mb-3">How it works</h5>
+                <ol class="steps">
+                    <li>
+                        <div class="step-dot">1</div>
+                        <div>
+                            <div class="fw-semibold">Input client profile</div>
+                            <div class="text-muted small">Age, job, education, income, loan parameters and contact history.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-dot">2</div>
+                        <div>
+                            <div class="fw-semibold">ML prediction</div>
+                            <div class="text-muted small">Uses ML.NET FastTree model or deterministic demo scoring.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-dot">3</div>
+                        <div>
+                            <div class="fw-semibold">Decision + analytics report</div>
+                            <div class="text-muted small">Approval probability gauge, risk badge, feature impact chart.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-dot">4</div>
+                        <div>
+                            <div class="fw-semibold">Saved to database</div>
+                            <div class="text-muted small">Every audit is persisted in SQLite via Entity Framework Core.</div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live statistics from DB -->
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="icon-pill"><i class="bi bi-bar-chart-line"></i></span>
+                    <h5 class="fw-semibold mb-0">Database Statistics</h5>
+                    <span class="badge text-bg-secondary ms-2">Live from SQLite</span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-white">@totalAudits</div>
+                            <div class="stat-label">Total Audits</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-success">@approvedCount</div>
+                            <div class="stat-label">Approved</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-danger">@rejectedCount</div>
+                            <div class="stat-label">Rejected</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-info">@avgProb%</div>
+                            <div class="stat-label">Avg. Probability</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

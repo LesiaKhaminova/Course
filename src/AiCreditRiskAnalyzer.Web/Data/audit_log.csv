@@ -1,0 +1,7 @@
+TimestampUtc,Mode,Approved,Probability,Age,Job,Marital,Education,ClientType,MonthlyIncome,CreditAmount,CreditTermMonths,ExistingLoans,ContactHistory
+2026-03-23T18:47:29.6087202Z,Demo,1,0.678,30,services,Single,Bachelor,Individual,2500,12000,24,None,1
+2026-03-23T18:47:50.4895349Z,Demo,1,0.712,46,technician,Single,Bachelor,Entrepreneur,2500,12000,43,None,1
+2026-03-23T18:48:06.0480938Z,Demo,0,0.503,29,technician,Single,Bachelor,Entrepreneur,750,12000,43,None,1
+2026-03-25T18:54:16.7719438Z,Demo,0,0.440,30,services,Single,Bachelor,Individual,2400,35800,12,OneToTwo,7
+2026-03-25T18:59:44.3054924Z,Demo,0,0.420,30,services,Single,Bachelor,Individual,4250,33500,8,ThreePlus,10
+2026-03-25T19:00:44.0289143Z,Demo,1,0.562,37,services,Single,Bachelor,Individual,4250,3200,8,ThreePlus,10

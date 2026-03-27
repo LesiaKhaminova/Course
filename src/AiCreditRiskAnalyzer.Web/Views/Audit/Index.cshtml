@@ -1,0 +1,211 @@
+@model AiCreditRiskAnalyzer.Models.ClientProfileInput
+@{
+    ViewData["Title"] = "Run Credit Audit";
+    var jobs = new[] { "admin.", "blue-collar", "entrepreneur", "housemaid", "management",
+                       "retired", "self-employed", "services", "student", "technician", "unemployed" };
+}
+
+<div class="row g-4">
+    <!-- Sidebar / Client Profile -->
+    <div class="col-12 col-xl-4">
+        <div class="card app-card sticky-xl-top" style="top: 88px;">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <div class="text-uppercase tracking-wide text-muted small">Client Profile</div>
+                        <h5 class="fw-semibold mb-0">Input Parameters</h5>
+                    </div>
+                    <span class="badge text-bg-secondary-subtle border border-secondary-subtle text-secondary-emphasis">
+                        <i class="bi bi-sliders2"></i>
+                    </span>
+                </div>
+
+                <form asp-action="Run" method="post" id="auditForm">
+                    @Html.AntiForgeryToken()
+
+                    <div class="section-title">Client</div>
+
+                    <div class="mb-3">
+                        <label asp-for="ClientType" class="form-label"></label>
+                        <select asp-for="ClientType" class="form-select"
+                                asp-items="Html.GetEnumSelectList<ClientType>()"></select>
+                        <span asp-validation-for="ClientType" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Age" class="form-label d-flex justify-content-between">
+                            <span>Age</span>
+                            <span class="text-muted" id="AgeValue">@Model.Age</span>
+                        </label>
+                        <input asp-for="Age" type="range" min="18" max="70"
+                               class="form-range" data-bind-value="#AgeValue" />
+                        <div class="small text-muted">18 – 70 years</div>
+                        <span asp-validation-for="Age" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Job" class="form-label"></label>
+                        <select asp-for="Job" class="form-select">
+                            @foreach (var j in jobs)
+                            {
+                                <option value="@j" selected="@(Model.Job == j)">@j</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Job" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label asp-for="MaritalStatus" class="form-label"></label>
+                            <select asp-for="MaritalStatus" class="form-select"
+                                    asp-items="Html.GetEnumSelectList<MaritalStatus>()"></select>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Education" class="form-label"></label>
+                            <select asp-for="Education" class="form-select"
+                                    asp-items="Html.GetEnumSelectList<EducationLevel>()"></select>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <div class="section-title">Financial Parameters</div>
+
+                    <div class="mb-3">
+                        <label asp-for="MonthlyIncome" class="form-label d-flex justify-content-between">
+                            <span>Monthly Income ($)</span>
+                            <span class="text-muted" id="IncomeValue">@Model.MonthlyIncome</span>
+                        </label>
+                        <input asp-for="MonthlyIncome" type="range" min="500" max="10000" step="50"
+                               class="form-range" data-bind-value="#IncomeValue" />
+                        <div class="small text-muted">500 – 10,000</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="CreditAmount" class="form-label d-flex justify-content-between">
+                            <span>Credit Amount ($)</span>
+                            <span class="text-muted" id="CreditAmountValue">@Model.CreditAmount</span>
+                        </label>
+                        <input asp-for="CreditAmount" type="range" min="1000" max="50000" step="100"
+                               class="form-range" data-bind-value="#CreditAmountValue" />
+                        <div class="small text-muted">1,000 – 50,000</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="CreditTermMonths" class="form-label d-flex justify-content-between">
+                            <span>Credit Term (months)</span>
+                            <span class="text-muted" id="TermValue">@Model.CreditTermMonths</span>
+                        </label>
+                        <input asp-for="CreditTermMonths" type="range" min="6" max="60" step="1"
+                               class="form-range" data-bind-value="#TermValue" />
+                        <div class="small text-muted">6 – 60</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ExistingLoans" class="form-label"></label>
+                        <select asp-for="ExistingLoans" class="form-select"
+                                asp-items="Html.GetEnumSelectList<ExistingLoans>()"></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ContactHistory" class="form-label d-flex justify-content-between">
+                            <span>Contact History</span>
+                            <span class="text-muted" id="ContactValue">@Model.ContactHistory</span>
+                        </label>
+                        <input asp-for="ContactHistory" type="range" min="0" max="30" step="1"
+                               class="form-range" data-bind-value="#ContactValue" />
+                        <div class="small text-muted">Previous contacts with bank</div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <div class="section-title">System</div>
+
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" asp-for="DemoMode" type="checkbox" />
+                        <label class="form-check-label" asp-for="DemoMode">
+                            Demo Mode
+                            <i class="bi bi-question-circle ms-1" data-bs-toggle="tooltip"
+                               title="If enabled, uses deterministic demo scoring. Disable to load the ML.NET model file."></i>
+                        </label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Note" class="form-label"></label>
+                        <input asp-for="Note" class="form-control" placeholder="Optional internal note" />
+                        <div class="form-text">Not used by ML model.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg" id="runAuditBtn">
+                        <i class="bi bi-play-fill me-2"></i>Run Credit Audit
+                    </button>
+
+                    <div class="small text-muted mt-3">
+                        Result will be saved to the database automatically.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main info panel -->
+    <div class="col-12 col-xl-8">
+        <div class="card app-card">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="icon-pill"><i class="bi bi-clipboard2-data"></i></span>
+                    <span class="text-uppercase tracking-wide text-muted small">AI-based risk report</span>
+                </div>
+                <h3 class="fw-semibold mb-3">AI Credit Audit Workspace</h3>
+                <p class="text-muted mb-4">
+                    This workspace is optimised for bank managers: it focuses on a single decision with an
+                    interpretable breakdown. After you run the audit, you will see the decision,
+                    probability gauge, risk indicator, and feature impact chart.
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="info-card">
+                            <div class="info-title"><i class="bi bi-check2-circle"></i> Decision</div>
+                            <div class="info-text">Approved / Rejected</div>
+                            <div class="text-muted small">Based on ML.NET model or Demo scoring</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="info-card">
+                            <div class="info-title"><i class="bi bi-graph-up"></i> Probability</div>
+                            <div class="info-text">0–100% approval probability</div>
+                            <div class="text-muted small">Displayed as Gauge Chart</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="info-card">
+                            <div class="info-title"><i class="bi bi-shield-exclamation"></i> Risk Level</div>
+                            <div class="info-text">Low / Medium / High</div>
+                            <div class="text-muted small">Aggregated from risk weights</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="info-card">
+                            <div class="info-title"><i class="bi bi-database-check"></i> Saved to DB</div>
+                            <div class="info-text">SQLite via EF Core</div>
+                            <div class="text-muted small">Browse history on the History page</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4" asp-validation-summary="All"></div>
+    </div>
+</div>
+
+<div class="app-loader" id="appLoader" aria-hidden="true">
+    <div class="loader-card">
+        <div class="spinner-border" role="status"></div>
+        <div class="mt-3 fw-semibold">Analyzing client profile…</div>
+        <div class="text-muted small">Generating risk report</div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

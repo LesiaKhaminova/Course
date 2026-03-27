@@ -1,0 +1,196 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AI Credit Risk Analyzer — site.css
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Variables ─────────────────────────────────────────────────────────────── */
+:root {
+    --app-bg:        #0f1117;
+    --app-card:      #16181f;
+    --app-nav:       #0d0f14;
+    --app-border:    rgba(255,255,255,.07);
+    --accent:        #5c6bc0;
+    --accent-glow:   rgba(92,107,192,.25);
+    --green:         #4caf50;
+    --red:           #ef5350;
+    --yellow:        #ffb300;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+html, body { height: 100%; }
+
+body {
+    background: var(--app-bg);
+    color: #e0e0e0;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Shell & Nav ────────────────────────────────────────────────────────────── */
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+.app-nav {
+    background: var(--app-nav) !important;
+    border-bottom: 1px solid var(--app-border);
+}
+
+.app-nav .navbar-brand { letter-spacing: -.3px; }
+
+.brand-badge {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: #fff;
+}
+
+.app-nav .nav-link { color: rgba(255,255,255,.6) !important; font-size: .92rem; }
+.app-nav .nav-link:hover,
+.app-nav .nav-link.active { color: #fff !important; }
+
+/* ── Cards ──────────────────────────────────────────────────────────────────── */
+.app-card {
+    background: var(--app-card) !important;
+    border: 1px solid var(--app-border) !important;
+    border-radius: 14px !important;
+}
+
+.card-kicker {
+    font-size: .72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .07em;
+    color: rgba(255,255,255,.4); margin-bottom: .5rem;
+}
+
+/* ── Info Cards (in Audit/Index) ────────────────────────────────────────────── */
+.info-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+}
+.info-title { font-size: .85rem; font-weight: 600; margin-bottom: .25rem; }
+.info-text  { font-size: 1rem; color: #fff; }
+
+/* ── Stat Cards ─────────────────────────────────────────────────────────────── */
+.stat-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    text-align: center;
+}
+.stat-value { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat-label { font-size: .78rem; color: rgba(255,255,255,.45); margin-top: .3rem; }
+
+/* ── Decision pill ──────────────────────────────────────────────────────────── */
+.decision-pill {
+    display: inline-block;
+    padding: .45rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 700; font-size: 1.1rem; letter-spacing: .05em;
+}
+.badge-approved { background: rgba(76,175,80,.18); color: var(--green); border: 1px solid rgba(76,175,80,.35); }
+.badge-rejected { background: rgba(239,83,80,.18); color: var(--red);   border: 1px solid rgba(239,83,80,.35); }
+
+/* ── Risk badge ─────────────────────────────────────────────────────────────── */
+.risk-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .5rem 1.1rem; border-radius: 8px;
+    font-size: 1rem; font-weight: 600;
+}
+.risk-low    { background: rgba(76,175,80,.15); color: var(--green); border: 1px solid rgba(76,175,80,.3); }
+.risk-medium { background: rgba(255,179,0,.15);  color: var(--yellow); border: 1px solid rgba(255,179,0,.3); }
+.risk-high   { background: rgba(239,83,80,.15);  color: var(--red);   border: 1px solid rgba(239,83,80,.3); }
+
+/* ── Impact pill (table) ────────────────────────────────────────────────────── */
+.impact-pill {
+    display: inline-block; padding: .15rem .55rem;
+    border-radius: 4px; font-size: .78rem; font-weight: 600;
+    background: rgba(255,255,255,.06); color: rgba(255,255,255,.7);
+}
+
+/* ── Audit table row colours ────────────────────────────────────────────────── */
+tr.row-positive td:first-child { border-left: 3px solid var(--green); }
+tr.row-neutral  td:first-child { border-left: 3px solid var(--yellow); }
+tr.row-critical td:first-child { border-left: 3px solid var(--red); }
+
+/* ── Form ───────────────────────────────────────────────────────────────────── */
+.form-control, .form-select {
+    background: #1e2028 !important; border-color: var(--app-border) !important;
+    color: #e0e0e0 !important;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px var(--accent-glow) !important;
+}
+.form-range::-webkit-slider-thumb { background: var(--accent); }
+
+.section-title {
+    font-size: .7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: rgba(255,255,255,.35);
+    margin-bottom: .75rem; margin-top: .25rem;
+}
+
+/* ── Gauge chart wrapper ────────────────────────────────────────────────────── */
+.gauge-wrap  { position: relative; }
+.gauge-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center; pointer-events: none;
+}
+.gauge-value   { font-size: 1.3rem; font-weight: 700; color: #fff; }
+.gauge-caption { font-size: .7rem; color: rgba(255,255,255,.4); }
+
+.chart-panel { position: relative; }
+
+/* ── Step list (home) ───────────────────────────────────────────────────────── */
+.steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+.steps li { display: flex; align-items: flex-start; gap: .9rem; }
+
+.step-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(92,107,192,.2); border: 1px solid rgba(92,107,192,.4);
+    color: var(--accent); font-size: .82rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ── Icon pill ──────────────────────────────────────────────────────────────── */
+.icon-pill {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(92,107,192,.15); border: 1px solid rgba(92,107,192,.3);
+    color: var(--accent); font-size: 1rem;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ── Callout ────────────────────────────────────────────────────────────────── */
+.callout {
+    background: rgba(92,107,192,.08);
+    border: 1px solid rgba(92,107,192,.2);
+    border-radius: 10px; padding: .85rem 1rem;
+    display: flex; align-items: flex-start; gap: .75rem;
+}
+.callout > i { color: var(--accent); font-size: 1.1rem; margin-top: .1rem; }
+
+/* ── Full-screen loader overlay ─────────────────────────────────────────────── */
+.app-loader {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(10,11,15,.8); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+}
+.app-loader.visible { display: flex; }
+
+.loader-card {
+    background: var(--app-card); border: 1px solid var(--app-border);
+    border-radius: 16px; padding: 2rem 3rem; text-align: center;
+}
+
+/* ── Misc ───────────────────────────────────────────────────────────────────── */
+.tracking-wide { letter-spacing: .06em; }
+
+.table-dark { --bs-table-bg: transparent; --bs-table-border-color: var(--app-border); }
+.table-dark td, .table-dark th { color: #c8c8d0; }
+
+.pagination .page-link {
+    background: var(--app-card); border-color: var(--app-border); color: rgba(255,255,255,.6);
+}
+.pagination .page-item.active .page-link { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pagination .page-item.disabled .page-link { opacity: .35; }

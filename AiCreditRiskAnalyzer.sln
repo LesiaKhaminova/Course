@@ -1,0 +1,28 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31912.275
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AiCreditRiskAnalyzer.Web", "src\AiCreditRiskAnalyzer.Web\AiCreditRiskAnalyzer.Web.csproj", "{FF077507-E7F1-4153-BD05-D76923CC2677}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AiCreditRiskAnalyzer.ModelTrainer", "src\AiCreditRiskAnalyzer.ModelTrainer\AiCreditRiskAnalyzer.ModelTrainer.csproj", "{EA9CE12D-9B95-4423-982E-C5E88D52589A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FF077507-E7F1-4153-BD05-D76923CC2677}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF077507-E7F1-4153-BD05-D76923CC2677}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF077507-E7F1-4153-BD05-D76923CC2677}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF077507-E7F1-4153-BD05-D76923CC2677}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA9CE12D-9B95-4423-982E-C5E88D52589A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA9CE12D-9B95-4423-982E-C5E88D52589A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA9CE12D-9B95-4423-982E-C5E88D52589A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA9CE12D-9B95-4423-982E-C5E88D52589A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
